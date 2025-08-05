@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>จองอาหารล่วงหน้า - ร้านอาหารตามสั่งออนไลน์</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <style>
+        body { 
+            font-family: 'Kanit', sans-serif; 
+            background-color: #f8f9fa; 
+        }
+        .navbar { 
+            box-shadow: 0 2px 4px rgba(0,0,0,.1); 
+        }
+        .navbar-brand {
+            color: #e67e22 !important;
+        }
+        .summary-card {
+            background-color: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,.1);
+        }
+        .home, .pre-order, .contact, .register {
+            text-decoration: none; 
+            color: #e67e22;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .cart {
+            text-decoration: none; 
+            color: #1dee0e;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="bi bi-shop-window"></i> ร้านอาหารตามสั่ง
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="main-nav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item mx-2">
+                        <a class="home" href="index.html">หน้าแรก</a>
+                    </li>
+                    <li class="nav-item mx-2">
+                        <a class="pre-order" href="preorder.html">จองอาหารล่วงหน้า</a>
+                    </li>
+                    <li class="nav-item mx-2">
+                        <a class="contact" href="contact.html">ติดต่อเรา</a>
+                    </li>
+                    <li class="nav-item mx-2">
+                        <a class="register" href="register.html">เข้าสู่ระบบ</a>
+                    </li>
+                    <li class="nav-item ms-2">
+                        <a class="cart" href="#" onclick="showCart()">
+                            <i class="bi bi-cart3"></i> ตะกร้า (<span id="cart-count">0</span>)
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="summary-card p-4">
+                    <h3 class="mb-4 text-center">📅 จองอาหารล่วงหน้า</h3>
+                    
+                    <div id="customer-info" class="mb-4">
+                        <h5>ข้อมูลลูกค้า</h5>
+                        <p id="customer-display">กำลังโหลด...</p>
+                    </div>
+                    
+                    <div id="order-summary-container">
+                        <h5 class="mb-3">รายการอาหารที่เลือก</h5>
+                        <div id="cart-items"></div>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <form id="preorder-form">
+                        <h5 class="mb-3">เลือกวันและเวลาที่จะมารับ</h5>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="pickup-date" class="form-label">วันที่รับ</label>
+                                <input type="date" class="form-control" id="pickup-date" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="pickup-time" class="form-label">เวลาที่รับ</label>
+                                <input type="time" class="form-control" id="pickup-time" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="notes" class="form-label">หมายเหตุเพิ่มเติม (ถ้ามี)</label>
+                            <textarea class="form-control" id="notes" rows="3" placeholder="ระบุความต้องการพิเศษ..."></textarea>
+                        </div>
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="bi bi-calendar-check"></i> ยืนยันการจอง
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal fade" id="cartModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">🛒 ตะกร้าสินค้า</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="modal-cart-items"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">ปิด</button>
+                    <a href="index.html" class="btn btn-primary">เพิ่มเมนู</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let cartData = [];
+        let customerData = {};
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            // โหลดข้อมูลตะกร้า
+            loadCartData();
+            
+            // โหลดข้อมูลลูกค้า
+            await loadCustomerData();
+            
+            // ตั้งค่าวันที่ขั้นต่ำเป็นวันถัดไป
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            document.getElementById('pickup-date').min = tomorrow.toISOString().split('T')[0];
+            
+            // จัดการฟอร์ม
+            document.getElementById('preorder-form').addEventListener('submit', handlePreOrderSubmit);
+        });
+
+        function loadCartData() {
+            const cartDataStr = localStorage.getItem('cart');
+            cartData = cartDataStr ? JSON.parse(cartDataStr) : [];
+            
+            updateCartDisplay();
+            updateCartCount();
+        }
+
+        async function loadCustomerData() {
+            try {
+                const response = await fetch('pre_order_api.php?action=get_customer');
+                customerData = await response.json();
+                
+                document.getElementById('customer-display').innerHTML = `
+                    <strong>รหัสลูกค้า:</strong> ${customerData.customer_id}<br>
+                    <strong>ชื่อ:</strong> ${customerData.name}
+                `;
+            } catch (error) {
+                console.error('Error loading customer data:', error);
+                document.getElementById('customer-display').textContent = 'ไม่สามารถโหลดข้อมูลลูกค้าได้';
+            }
+        }
+
+        function updateCartDisplay() {
+            const container = document.getElementById('cart-items');
+            
+            if (cartData.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center p-4">
+                        <p class="text-muted">ยังไม่มีสินค้าในตะกร้า</p>
+                        <a href="index.html" class="btn btn-primary">เลือกเมนูอาหาร</a>
+                    </div>
+                `;
+                document.getElementById('preorder-form').style.display = 'none';
+                return;
+            }
+
+            let total = 0;
+            const itemsHtml = cartData.map(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                return `
+                    <div class="d-flex justify-content-between align-items-center mb-2 p-2 border-bottom">
+                        <div>
+                            <strong>${item.name}</strong><br>
+                            <small class="text-muted">฿${item.price.toFixed(2)} x ${item.quantity}</small>
+                        </div>
+                        <div class="text-end">
+                            <strong>฿${itemTotal.toFixed(2)}</strong>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const totalHtml = `
+                <div class="d-flex justify-content-between align-items-center fw-bold fs-5 mt-3 pt-3 border-top">
+                    <span>ยอดรวมทั้งหมด</span>
+                    <span>฿${total.toFixed(2)}</span>
+                </div>
+            `;
+            
+            container.innerHTML = itemsHtml + totalHtml;
+            document.getElementById('preorder-form').style.display = 'block';
+        }
+
+        function updateCartCount() {
+            const count = cartData.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count').textContent = count;
+        }
+
+        function showCart() {
+            const modal = new bootstrap.Modal(document.getElementById('cartModal'));
+            
+            const modalContainer = document.getElementById('modal-cart-items');
+            if (cartData.length === 0) {
+                modalContainer.innerHTML = '<p class="text-center text-muted">ตะกร้าว่าง</p>';
+            } else {
+                modalContainer.innerHTML = document.getElementById('cart-items').innerHTML;
+            }
+            
+            modal.show();
+        }
+
+        async function handlePreOrderSubmit(event) {
+            event.preventDefault();
+            
+            if (cartData.length === 0) {
+                alert('กรุณาเลือกเมนูอาหารก่อน');
+                return;
+            }
+            
+            const pickupDate = document.getElementById('pickup-date').value;
+            const pickupTime = document.getElementById('pickup-time').value;
+            const notes = document.getElementById('notes').value;
+            
+            // คำนวณยอดรวม
+            const totalPrice = cartData.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            // เตรียมข้อมูลสำหรับส่ง
+            const orderData = {
+                pickup_date: pickupDate,
+                pickup_time: pickupTime,
+                total_price: totalPrice,
+                notes: notes,
+                items: cartData.map(item => ({
+                    id: 'PROD-' + String(item.id).padStart(3, '0'),
+                    name: item.name,
+                    quantity: item.quantity,
+                    price_per_unit: item.price
+                }))
+            };
+            
+            try {
+                const response = await fetch('pre_order_api.php?action=submit_preorder', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(orderData)
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    alert(`การจองสำเร็จ!\nหมายเลขการจอง: ${result.pre_order_id}\nวันที่รับ: ${pickupDate} ${pickupTime}\n\nกรุณามารับตามเวลาที่กำหนดค่ะ`);
+                    
+                    // เคลียร์ตะกร้า
+                    localStorage.removeItem('cart');
+                    
+                    // กลับไปหน้าแรก
+                    window.location.href = 'index.html';
+                } else {
+                    alert('เกิดข้อผิดพลาด: ' + (result.message || result.error));
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('เกิดข้อผิดพลาดในการส่งข้อมูล กรุณาลองใหม่อีกครั้ง');
+            }
+        }
+    </script>
+</body>
+</html>
