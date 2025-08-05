@@ -1,12 +1,171 @@
-# React + Vite
+# ระบบร้านอาหารตามสั่งออนไลน์
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+ระบบจัดการร้านอาหารออนไลน์ที่สมบูรณ์ พร้อมฟีเจอร์การสั่งซื้อ การจองล่วงหน้า และระบบจัดการแอดมิน
 
-Currently, two official plugins are available:
+## ฟีเจอร์หลัก
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### สำหรับลูกค้า
+- 🍽️ ดูเมนูอาหารและเพิ่มลงตะกร้า
+- 🛒 จัดการตะกร้าสินค้า (เพิ่ม/ลด/ลบ)
+- 🏪 สั่งอาหารรับที่ร้าน
+- 📅 จองอาหารล่วงหน้า (เลือกวันและเวลา)
+- 👤 สมัครสมาชิกและเข้าสู่ระบบ
 
-## Expanding the ESLint configuration
+### สำหรับแอดมิน
+- 📊 แดชบอร์ดสรุปยอดขาย
+- 📋 จัดการคำสั่งซื้อและการจอง
+- 🍜 จัดการเมนูอาหาร
+- 👥 ดูข้อมูลลูกค้า
+- ⚡ อัปเดตสถานะคำสั่งซื้อแบบเรียลไทม์
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## เทคโนโลยีที่ใช้
+
+### Frontend
+- HTML5, CSS3, JavaScript
+- Bootstrap 5.3.3
+- Bootstrap Icons
+- Font: Kanit (Google Fonts)
+
+### Backend
+- PHP 8.x
+- MySQL/MariaDB
+- PDO สำหรับการเชื่อมต่อฐานข้อมูล
+
+## การติดตั้งและใช้งาน
+
+### 1. ความต้องการของระบบ
+- PHP 8.0 หรือสูงกว่า
+- MySQL 5.7 หรือ MariaDB 10.3 หรือสูงกว่า
+- Web Server (Apache/Nginx)
+
+### 2. การติดตั้ง
+
+1. **Clone หรือดาวน์โหลดโปรเจกต์**
+   ```bash
+   git clone [repository-url]
+   cd restaurant-system
+   ```
+
+2. **สร้างฐานข้อมูล**
+   - เปิด phpMyAdmin หรือ MySQL client
+   - Import ไฟล์ `db.sql` เพื่อสร้างฐานข้อมูลและตาราง
+   ```sql
+   mysql -u root -p < db.sql
+   ```
+
+3. **ตั้งค่าการเชื่อมต่อฐานข้อมูล**
+   - แก้ไขไฟล์ `config.php`
+   ```php
+   $host = '127.0.0.1';
+   $db   = 'db_restaurant';
+   $user = 'root';
+   $pass = 'your_password';
+   $port = 3306; // หรือ 3307 ตามการตั้งค่า
+   ```
+
+4. **เปิดเว็บไซต์**
+   - วางไฟล์ในโฟลเดอร์ web root (htdocs/www)
+   - เปิดเบราว์เซอร์ไปที่ `http://localhost/restaurant-system`
+
+### 3. ข้อมูลเริ่มต้นสำหรับทดสอบ
+
+**บัญชีแอดมิน:**
+- Username: `admin`
+- Password: `password`
+
+**บัญชีลูกค้า:**
+- Username: `customer1`
+- Password: `password`
+
+## โครงสร้างไฟล์
+
+```
+restaurant-system/
+├── index.html              # หน้าแรก
+├── contact.html           # หน้าติดต่อเรา
+├── preorder.html          # หน้าจองอาหารล่วงหน้า
+├── order_pickup.html      # หน้ายืนยันการสั่งซื้อ
+├── register.html          # หน้าสมัครสมาชิก
+├── login.php             # หน้าเข้าสู่ระบบ
+├── admin_dashboard.html   # แดชบอร์ดแอดมิน
+├── config.php            # การตั้งค่าฐานข้อมูล
+├── register.php          # API สมัครสมาชิก
+├── login.php             # API เข้าสู่ระบบ
+├── logout.php            # API ออกจากระบบ
+├── dashboard.php         # เปลี่ยนเส้นทางหลังเข้าสู่ระบบ
+├── menu_api.php          # API เมนูอาหาร
+├── order_api.php         # API คำสั่งซื้อ
+├── pre_order_api.php     # API การจองล่วงหน้า
+├── admin_api.php         # API สำหรับแอดมิน
+├── db.sql                # ไฟล์สร้างฐานข้อมูล
+└── README.md             # คู่มือการใช้งาน
+```
+
+## การใช้งาน
+
+### สำหรับลูกค้า
+1. เข้าสู่หน้าแรก (`index.html`)
+2. ดูเมนูและเพิ่มอาหารลงตะกร้า
+3. เลือกวิธีการสั่งซื้อ:
+   - **รับที่ร้าน:** กรอกชื่อและเบอร์โทร
+   - **จองล่วงหน้า:** เลือกวันและเวลาที่ต้องการ
+
+### สำหรับแอดมิน
+1. เข้าสู่ระบบด้วยบัญชีแอดมิน
+2. ใช้งานแดชบอร์ดเพื่อ:
+   - ดูสถิติการขาย
+   - จัดการคำสั่งซื้อ
+   - อัปเดตสถานะการจอง
+   - จัดการเมนูอาหาร
+
+## ฐานข้อมูล
+
+### ตารางหลัก
+- `users` - ข้อมูลผู้ใช้ระบบ
+- `customers` - ข้อมูลลูกค้า
+- `categories` - หมวดหมู่อาหาร
+- `products` - เมนูอาหาร
+- `orders` - คำสั่งซื้อ
+- `order_details` - รายละเอียดคำสั่งซื้อ
+- `pre_orders` - การจองล่วงหน้า
+- `pre_order_details` - รายละเอียดการจอง
+
+## การพัฒนาเพิ่มเติม
+
+### ฟีเจอร์ที่สามารถเพิ่มได้
+- 🚚 ระบบจัดส่งอาหาร
+- 💳 ระบบชำระเงินออนไลน์
+- ⭐ ระบบรีวิวและให้คะแนน
+- 📧 ระบบแจ้งเตือนทางอีเมล
+- 📱 Mobile App
+- 🎯 ระบบโปรโมชั่นและคูปอง
+
+### การปรับแต่ง
+- เปลี่ยนสีธีมในไฟล์ CSS
+- เพิ่มเมนูอาหารในฐานข้อมูล
+- ปรับแต่งข้อความและภาษา
+
+## การแก้ไขปัญหา
+
+### ปัญหาที่พบบ่อย
+1. **ไม่สามารถเชื่อมต่อฐานข้อมูล**
+   - ตรวจสอบการตั้งค่าใน `config.php`
+   - ตรวจสอบว่า MySQL service ทำงาน
+
+2. **หน้าเว็บแสดงผิดพลาด**
+   - เปิด PHP error reporting
+   - ตรวจสอบ permission ของไฟล์
+
+3. **ไม่สามารถสมัครสมาชิกได้**
+   - ตรวจสอบว่าฐานข้อมูลมีตารางครบถ้วน
+   - ตรวจสอบ JavaScript console สำหรับ error
+
+## ใบอนุญาต
+
+โปรเจกต์นี้เป็น Open Source และสามารถนำไปใช้งานได้ฟรี
+
+## ติดต่อ
+
+หากมีคำถามหรือต้องการความช่วยเหลือ สามารถติดต่อได้ที่:
+- Email: [your-email@example.com]
+- GitHub: [your-github-profile]
